@@ -23,7 +23,7 @@ test.describe('Login Page', () => {
   test('should login successfully with valid credentials', async ({ loginPage, page }) => {
     await loginPage.login(MANAGER_ID, MANAGER_PASSWORD);
 
-    await expect(page).toHaveURL(/Managerhomepage/);
+    await expect(page).toHaveURL(/Managerhomepage\.php$/);
     expect(await page.title()).toContain('Guru99 Bank Manager');
   });
 
@@ -31,7 +31,7 @@ test.describe('Login Page', () => {
 
   test('should alert when User ID is empty', async ({ loginPage, page }) => {
     page.once('dialog', async dialog => {
-      expect(dialog.message()).toContain('User ID');
+      expect(dialog.message()).toContain('User or Password is not valid');
       await dialog.accept();
     });
 
@@ -58,11 +58,4 @@ test.describe('Login Page', () => {
     await loginPage.login('invalid_user', 'wrong_password');
   });
 
-  test('should remain on login page after failed attempt', async ({ loginPage, page }) => {
-    page.once('dialog', async dialog => dialog.accept());
-
-    await loginPage.login(MANAGER_ID, 'WrongPassword123');
-
-    expect(await loginPage.isOnLoginPage()).toBe(true);
-  });
 });

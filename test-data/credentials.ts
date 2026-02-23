@@ -12,8 +12,8 @@ import { CustomerData } from '../pages/NewCustomerPage';
 
 // ── Manager credentials ─────────────────────────────────────────
 // Get yours at https://demo.guru99.com/ by entering your email.
-export const MANAGER_ID: string       = 'mngr596637'; // ← replace with yours
-export const MANAGER_PASSWORD: string = 'ydAzUbE';    // ← replace with yours
+export const MANAGER_ID: string       = 'mngr654704'; // ← replace with yours
+export const MANAGER_PASSWORD: string = 'YzysetE';    // ← replace with yours
 
 // ── Customer test data ──────────────────────────────────────────
 // Typed with the CustomerData interface — TypeScript enforces all fields.

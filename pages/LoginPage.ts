@@ -27,7 +27,7 @@ export class LoginPage extends BasePage {
 
   /** Navigate to the login page */
   async goto(): Promise<void> {
-    await this.page.goto('/');
+    await this.page.goto('https://demo.guru99.com/V4/index.php');
   }
 
   async enterUserId(userId: string): Promise<void> {
